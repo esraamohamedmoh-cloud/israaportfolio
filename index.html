@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>israportfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0d0a15;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            background-color: transparent;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #d84c7e;
+        }
+
+        /* --- التعديل الجديد عشان الـ Nav يكون شكله حلو --- */
+        nav {
+            display: flex;
+            gap: 35px; /* تظبيط المسافات بين الكلمات */
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #a09da6;
+            font-size: 16px;
+            font-weight: 500; /* تخني الخط سنة بسيطة عشان يوضح */
+            transition: color 0.3s ease;
+            position: relative; /* مهم عشان حركة الخط */
+            padding-bottom: 5px;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+        }
+
+        /* الخط البينك اللي بيترسم تحت الكلمة لما الماوس ييجي عليها */
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d84c7e;
+            transition: width 0.3s ease; /* حركة ناعمة */
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+        /* --- نهاية التعديل --- */
+
+        .talk {
+            background-color: transparent;
+            color: white;
+            border: 1px solid #d84c7e;
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .talk:hover {
+            background-color: #d84c7e;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 5%;
+            min-height: 80vh;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #d84c7e;
+        }
+
+        .hero p {
+            color: #a09da6;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        #typed {
+            color: #d84c7e;
+            font-weight: 600;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background-color: #d84c7e;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #b93b65;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            text-decoration: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-weight: 500;
+            border: 1px solid #2b253f;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #d84c7e;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(216, 76, 126, 0.15);
+            border: 1px solid #2b253f;
+        }
+
+        /* --- About Section --- */
+        .about {
+            padding: 100px 5%;
+        }
+
+        .about-text .title {
+            color: #d84c7e;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .about-text h2 span {
+            color: #d84c7e;
+        }
+
+        .about-text .desc {
+            color: #a09da6;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background-color: rgba(43, 37, 63, 0.2);
+            border: 1px solid #2b253f;
+            padding: 30px;
+            border-radius: 15px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #d84c7e;
+        }
+
+        .card h3 {
+            font-size: 35px;
+            color: #d84c7e;
+            margin-bottom: 10px;
+        }
+
+        /* --- Skills Section --- */
+        .skills {
+            padding: 100px 5%;
+        }
+
+        .skills h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .skill-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .skill-card {
+            background-color: rgba(43, 37, 63, 0.2);
+            border: 1px solid #2b253f;
+            padding: 40px;
+            border-radius: 15px;
+            flex: 1;
+            min-width: 300px;
+            max-width: 350px;
+        }
+
+        .skill-card h3 {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: #d84c7e;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .tags span {
+            background-color: #1a1625;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #e0e0e0;
+            border: 1px solid #2b253f;
+        }
+
+        .journey-section { padding: 100px 5%; }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header .sub-heading { color: #d84c7e; font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; display: block; margin-bottom: 10px; }
+        .section-header h2 { font-family: 'Playfair Display', serif; font-size: 45px; margin: 0; }
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 60px; }
+        .timeline::after { content: ''; position: absolute; width: 1px; background-color: #2b253f; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); }
+        .timeline-row { display: flex; width: 100%; position: relative; }
+        .timeline-dot { position: absolute; left: 50%; transform: translate(-50%, 0); top: 5px; width: 9px; height: 9px; border-radius: 50%; background-color: #d84c7e; z-index: 2; box-shadow: 0 0 8px rgba(216, 76, 126, 0.6); }
+        .timeline-date { position: absolute; top: 0; width: 50%; color: #a09da6; font-size: 13px; }
+        .timeline-content { width: 50%; display: flex; flex-direction: column; }
+        .timeline-content h3 { font-size: 20px; font-weight: 600; margin: 0 0 5px 0; }
+        .timeline-link { color: #d84c7e; text-decoration: none; font-size: 13px; margin-bottom: 15px; }
+        .timeline-content p { color: #a09da6; font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+        .timeline-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .timeline-tags span { border: 1px solid #2b253f; padding: 6px 16px; border-radius: 20px; font-size: 12px; }
+        .right-item .timeline-date { left: 0; text-align: right; padding-right: 40px; }
+        .right-item .timeline-content { margin-left: 50%; padding-left: 40px; text-align: left; }
+        .left-item .timeline-date { right: 0; text-align: left; padding-left: 40px; }
+        .left-item .timeline-content { padding-right: 40px; text-align: right; }
+        .left-item .timeline-tags { justify-content: flex-end; }
+
+        .contact-section { padding: 100px 5%; }
+        .contact-header p { color: #a09da6; max-width: 550px; margin: 0 auto; line-height: 1.6; font-size: 15px; }
+        .contact-content { display: flex; justify-content: space-between; gap: 60px; max-width: 1100px; margin: 0 auto; }
+        .contact-info { flex: 1; display: flex; flex-direction: column; gap: 35px; }
+        .info-item { display: flex; align-items: center; gap: 20px; }
+        .info-item .icon { width: 50px; height: 50px; border-radius: 12px; border: 1px solid #2b253f; display: flex; justify-content: center; align-items: center; color: #d84c7e; font-size: 18px; background-color: rgba(43, 37, 63, 0.2); }
+        .info-item .details { display: flex; flex-direction: column; gap: 5px; }
+        .info-item .label { color: #a09da6; font-size: 13px; }
+        .info-item .value { font-weight: 500; font-size: 15px; }
+        .contact-form { flex: 1.5; }
+        .form-row { display: flex; gap: 20px; }
+        .input-group { display: flex; flex-direction: column; margin-bottom: 25px; width: 100%; }
+        .input-group label { font-size: 14px; margin-bottom: 10px; font-weight: 500; }
+        .input-group input, .input-group textarea { background-color: transparent; border: 1px solid #2b253f; border-radius: 10px; padding: 15px 18px; color: #ffffff; font-family: 'Poppins', sans-serif; font-size: 14px; outline: none; }
+        .input-group textarea { resize: vertical; min-height: 140px; }
+        .input-group input:focus, .input-group textarea:focus { border-color: #d84c7e; }
+        .send-btn { background-color: #d84c7e; color: white; border: none; border-radius: 30px; padding: 14px 30px; font-size: 15px; cursor: pointer; display: inline-flex; gap: 10px; }
+        .send-btn:hover { background-color: #b93b65; }
+
+        .site-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 30px 5%;
+            background-color: #08060d; 
+            border-top: 1px solid #1a1625;
+            margin-top: 50px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #2b253f;
+            color: #a09da6;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: transparent;
+        }
+
+        .footer-socials a:hover {
+            color: #ffffff;
+            border-color: #d84c7e;
+            background-color: rgba(216, 76, 126, 0.1);
+        }
+
+        .footer-copy {
+            color: #a09da6;
+            font-size: 14px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 900px) {
+            .hero { flex-direction: column; text-align: center; margin-top: 50px; }
+            .hero-btns { justify-content: center; }
+            .hero-image { justify-content: center; margin-top: 30px; }
+            .contact-content, .timeline-row { flex-direction: column; }
+            .form-row { flex-direction: column; gap: 0; }
+            .timeline::after { left: 20px; }
+            .timeline-dot { left: 15px; }
+            .timeline-date { width: 100%; text-align: left !important; padding-left: 50px !important; margin-bottom: 10px; }
+            .timeline-content { width: 100%; margin-left: 0 !important; padding-left: 50px !important; text-align: left !important; }
+            .timeline-tags { justify-content: flex-start !important; }
+            nav { display: none; }
+            
+            .site-footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#home" class="logo">IM<span>.</span></a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#journey">Journey</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <a href="#contact"><button class="talk">Let's Talk</button></a>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content" data-aos="fade-right">
+            <h1>
+                Israa<br>
+             <span> Mohammed </span>
+            </h1>
+            <p>
+                I'm a <span id="typed"></span><br>
+                dedicated to creating accessible interfaces, writing clean code, and solving complex algorithmic challenges.
+            </p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary">Let's Talk</a>
+                <a href="#" class="btn-secondary">Download CV <i class="fa-solid fa-download"></i></a>
+            </div>
+        </div>
+        
+        <div class="hero-image" data-aos="fade-left">
+            <img src="https://via.placeholder.com/450x500/1a1625/d84c7e?text=Your+Photo+Here" alt="Israa Mohammed">
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="about-text" data-aos="fade-up">
+            <p class="title">ABOUT ME</p>
+            <h2>
+                Turning Ideas Into<br>
+                Reality With <span>Code</span>
+            </h2>
+            <p class="desc">
+                I'm a first-year Software Engineering student, passionate about creating
+                accessible and pixel-perfect user interfaces. I'm currently sharpening
+                my skills in modern web technologies like React, Next.js, and TypeScript.
+            </p>
+            <p class="desc">
+                Beyond building websites, I have a strong foundation in C++ and enjoy the thrill of competitive programming and tackling complex algorithmic problems.
+            </p>
+        </div>
+
+        <div class="stats" data-aos="fade-up" data-aos-delay="200">
+            <div class="card">
+                <h3>10+</h3>
+                <p>Projects Built</p>
+            </div>
+            <div class="card">
+                <h3>50+</h3>
+                <p>Problems Solved</p>
+            </div>
+            <div class="card">
+                <h3>100%</h3>
+                <p>Passion & Dedication</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <h2 data-aos="fade-up">Technologies I Work With</h2>
+        <div class="skill-grid">
+            <div class="skill-card" data-aos="zoom-in" data-aos-delay="100">
+                <h3>Frontend</h3>
+                <div class="tags">
+                    <span>React</span>
+                    <span>Next.js</span>
+                    <span>TypeScript</span>
+                    <span>JavaScript</span>
+                    <span>Tailwind CSS</span>
+                    <span>HTML/CSS</span>
+                </div>
+            </div>
+            
+            <div class="skill-card" data-aos="zoom-in" data-aos-delay="200">
+                <h3>Problem Solving</h3>
+                <div class="tags">
+                    <span>C++</span>
+                    <span>Codeforces</span>
+                    <span>Data Structures</span>
+                    <span>Algorithms</span>
+                    <span>OOP</span>
+                </div>
+            </div>
+
+            <div class="skill-card" data-aos="zoom-in" data-aos-delay="300">
+                <h3>Tools & Design</h3>
+                <div class="tags">
+                    <span>Git & GitHub</span>
+                    <span>Figma</span>
+                    <span>VS Code</span>
+                    <span>Postman</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="journey-section" id="journey">
+        <div class="section-header" data-aos="fade-up">
+            <span class="sub-heading">MY JOURNEY</span>
+            <h2>Learning Path</h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-row right-item" data-aos="fade-up">
+                <div class="timeline-date">2025 — Present</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Software Engineering Student</h3>
+                    <a href="#" class="timeline-link">Academic Journey &#x2197;</a>
+                    <p>Building a strong academic foundation in software engineering, focusing on core computer science concepts, programming fundamentals, and problem-solving techniques.</p>
+                    <div class="timeline-tags">
+                        <span>C++</span>
+                        <span>Algorithms</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-row left-item" data-aos="fade-up">
+                <div class="timeline-date">2025</div>
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Aspiring Frontend Engineer</h3>
+                    <a href="#" class="timeline-link">Self-Learning &#x2197;</a>
+                    <p>Actively learning and building projects to master frontend development. Focusing on creating responsive, and user-friendly web applications.</p>
+                    <div class="timeline-tags">
+                        <span>React</span>
+                        <span>Next.js</span>
+                        <span>TypeScript</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-header contact-header" data-aos="fade-up">
+            <span class="sub-heading">GET IN TOUCH</span>
+            <h2>Let's Work Together</h2>
+            <p>Have a project in mind or just want to chat? I'd love to hear from you. Let's create something amazing together.</p>
+        </div>
+
+        <div class="contact-content">
+            <div class="contact-info" data-aos="fade-right">
+                <div class="info-item">
+                    <div class="icon"><i class="fa-regular fa-envelope"></i></div>
+                    <div class="details">
+                        <span class="label">Email</span>
+                        <span class="value">israamohammedcs@gmail.com</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon"><i class="fa-solid fa-phone"></i></div>
+                    <div class="details">
+                        <span class="label">Phone</span>
+                        <span class="value">01114800519</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="details">
+                        <span class="label">Location</span>
+                        <span class="value">El Obour, Egypt</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form" data-aos="fade-left">
+                <form action="#">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="Your name">
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="your@email.com">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Subject</label>
+                        <input type="text" placeholder="Project inquiry">
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea placeholder="Tell me about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="send-btn">
+                        Send Message <i class="fa-regular fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <a href="#home" class="logo">IM<span>.</span></a>
+        
+        <div class="footer-socials">
+            <a href="https://linkedin.com/in/israa-mohammed-2072a438b" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="israamohammedcs@gmail.com" title="Email"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+        
+        <div class="footer-copy">
+            &copy; 2026 Israa Mohammed. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        var typed = new Typed('#typed', {
+            strings: ['Software Engineering Student.', 'Aspiring Frontend Engineer.', 'Competitive Programmer.'],
+            typeSpeed: 50,
+            backSpeed: 30,
+            backDelay: 1500,
+            loop: true
+        });
+
+        AOS.init({
+            duration: 800, 
+            offset: 100,  
+            once: true    
+        });
+    </script>
+</body>
+</html>
